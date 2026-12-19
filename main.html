@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asisten AI Freelancer</title>
+  <link rel="stylesheet" href="syle.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- SIDEBAR NAVIGASI -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">AI</div>
+        <div>
+          <h1 id="app-brand-name">NamaAplikasimu</h1>
+          <p id="app-brand-sub">Agentic Freelance Ops</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-page="dashboard">
+          <span>Dashboard Proyek</span>
+        </button>
+        <button class="nav-btn" data-page="agent">
+          <span>Ruang Kerja Agen</span>
+        </button>
+        <button class="nav-btn" data-page="approvals">
+          <span>Approval Center</span>
+          <span class="badge" id="nav-approval-badge">0</span>
+        </button>
+        <button class="nav-btn" data-page="settings">
+          <span>Rate Card &amp; Jadwal</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-box">
+          <strong id="sidebar-user-name">Raka Pratama</strong>
+          <small>Akun Demo (Data Dummy)</small>
+        </div>
+        <button class="btn btn-outline btn-full" id="btn-reset-demo">
+          Reset Data Demo
+        </button>
+      </div>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">Dashboard Proyek</h2>
+          <p id="page-subtitle">Pantau proyek aktif, kuota revisi, dan status tagihan.</p>
+        </div>
+        <span class="status-pill">Mode: 2-Fase (Plan &amp; Stage &rarr; Human Approval)</span>
+      </header>
+
+      <!-- HALAMAN 1: DASHBOARD PROYEK -->
+      <section class="page-section active" id="page-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Proyek Aktif</span>
+            <strong class="stat-value" id="stat-projects">0</strong>
+          </div>
+          <div class="stat-card warn">
+            <span class="stat-label">Tagihan Belum Lunas</span>
+            <strong class="stat-value" id="stat-overdue">0</strong>
+          </div>
+          <div class="stat-card accent">
+            <span class="stat-label">Menunggu Persetujuan</span>
+            <strong class="stat-value" id="stat-pending">0</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Daftar Proyek Aktif</h3>
+            <button class="btn btn-primary btn-sm" onclick="switchPage('agent')">
+              + Jalankan Agen AI
+            </button>
+          </div>
+          <div id="project-list" class="project-list"></div>
+        </div>
+      </section>
+
+      <!-- HALAMAN 2: RUANG KERJA AGEN -->
+      <section class="page-section" id="page-agent">
+        <div class="agent-grid">
+          <!-- KOLOM KIRI: INPUT -->
+          <div class="card">
+            <h3>1. Instruksi / Pesan Klien</h3>
+            <div class="form-group">
+              <label for="agent-project-select">Pilih Proyek Terkait</label>
+              <select id="agent-project-select" class="input-control"></select>
+            </div>
+
+            <div class="quick-examples">
+              <span class="small-label">Tombol Cepat (Untuk Uji Coba / Demo):</span>
+              <div class="chip-group">
+                <button class="chip-btn" data-example="scope">Contoh 1: Revisi Ekstra</button>
+                <button class="chip-btn" data-example="brief">Contoh 2: Brief Klien Baru</button>
+                <button class="chip-btn" data-example="overdue">Contoh 3: Cek Tagihan Telat</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="agent-input">Tempel Pesan Klien atau Beri Perintah</label>
+              <textarea
+                id="agent-input"
+                rows="6"
+                class="input-control"
+                placeholder="Contoh: Mas, sekalian tambahin halaman katalog produk, keranjang belanja, sama revisi warna logo ya..."
+              ></textarea>
+            </div>
+
+            <button class="btn btn-primary btn-full" id="btn-run-agent">
+              Jalankan Agen AI (Fase 1: Analisis &amp; Siapkan Draf)
+            </button>
+          </div>
+
+          <!-- KOLOM KANAN: LIVE AGENT ACTIVITY LOG -->
+          <div class="card">
+            <div class="card-header">
+              <h3>2. Live Agent Activity Log</h3>
+              <span class="tag tag-info">Tool Calling Monitor</span>
+            </div>
+            <p class="muted-text">
+              Agen akan memecah tugas, memanggil <em>tool</em> basis data &amp; kalkulator, lalu berhenti otomatis di Approval Center.
+            </p>
+            <div id="activity-log-container" class="activity-log">
+              <div class="empty-state">
+                Belum ada proses berjalan. Pilih contoh kasus di sebelah kiri lalu klik <strong>Jalankan Agen AI</strong>.
+              </div>
+            </div>
+            <div id="agent-next-action" class="hidden" style="margin-top: 16px;">
+              <button class="btn btn-amber btn-full" onclick="switchPage('approvals')">
+                Buka Approval Center untuk Meninjau &amp; Menyetujui &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HALAMAN 3: APPROVAL CENTER (HUMAN-IN-THE-LOOP) -->
+      <section class="page-section" id="page-approvals">
+        <div class="info-banner">
+          <strong>Gerbang Kendali Manusia (Human-in-the-Loop):</strong>
+          Agen AI tidak dapat menerbitkan PDF, mengubah jadwal, atau mengirim email ke klien sebelum kamu memeriksa, mengedit (jika perlu), dan menekan tombol <strong>Setujui &amp; Eksekusi</strong>.
+        </div>
+        <div id="approval-list" class="approval-list"></div>
+      </section>
+
+      <!-- HALAMAN 4: RATE CARD, JADWAL & ARSIP -->
+      <section class="page-section" id="page-settings">
+        <div class="settings-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>Daftar Rate Card (Acuan Kalkulator Kode)</h3>
+              <button class="btn btn-primary btn-sm" id="btn-save-rates">Simpan Tarif</button>
+            </div>
+            <div id="ratecard-list" class="stack-list"></div>
+          </div>
+
+          <div class="card">
+            <h3>Jadwal Kuliah &amp; Proyek (Cek Bentrok)</h3>
+            <div id="schedule-list" class="stack-list"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+          <h3>Arsip Invoice &amp; Dokumen PDF</h3>
+          <div id="invoice-archive-list" class="stack-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL PRATINJAU & CETAK PDF -->
+  <div class="modal-overlay hidden" id="pdf-modal">
+    <div class="modal-box">
+      <div class="modal-toolbar no-print">
+        <h3>Pratinjau Dokumen PDF</h3>
+        <div class="btn-row">
+          <button class="btn btn-primary btn-sm" id="btn-print-pdf">Cetak / Simpan PDF</button>
+          <button class="btn btn-outline btn-sm" id="btn-close-pdf">Tutup</button>
+        </div>
+      </div>
+      <div id="pdf-content" class="pdf-paper"></div>
+    </div>
+  </div>
+
+  <!-- NOTIFIKASI TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="logic.js"></script>
+</body>
+</html>
